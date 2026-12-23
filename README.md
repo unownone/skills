@@ -48,7 +48,7 @@ Connect the appropriate hosted MCP URL in a client that supports custom remote M
 - Resume AI uses Streamable HTTP and OAuth authorization code with PKCE. Start with read access; request write only for edits and publish only for an explicitly approved publication. Its `skill_registry` tool advertises the server's matching skills and versions. Check the deployed server version before relying on a workflow.
 - jobOS uses its Hub MCP and browser OAuth. Use its live registry for the current shared skills and MCP inventory. The bundled base workflows reference jobOS project files; run them in the [jobOS project](https://github.com/unownone/jobos) or use the authenticated Hub's documentation and registry. They are not a replacement for Hub onboarding.
 
-The MCP JSON files are connection definitions, not MCP server source code. The jobOS server source is in [unownone/jobos](https://github.com/unownone/jobos). The Resume AI server is integrated with its application and is not included in this repository.
+The MCP JSON files are connection definitions, not MCP server source code. The jobOS server source is in [unownone/jobos](https://github.com/unownone/jobos). The Resume AI server is integrated with its application in [unownone/resume-ai](https://github.com/unownone/resume-ai). That source repository is currently private; open-sourcing it is planned.
 
 ## Sources and updates
 
