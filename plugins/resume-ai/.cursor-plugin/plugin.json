@@ -7,5 +7,8 @@
   },
   "displayName": "Resume AI",
   "skills": "./skills/",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./mcp.json",
+  "logo": "assets/icon.svg",
+  "repository": "https://github.com/unownone/skills",
+  "license": "MIT"
 }

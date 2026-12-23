@@ -5,4 +5,10 @@ description: Read and administer jobOS boards using native MCP tools. Preview as
 
 # board-management
 
-This workflow assumes an authenticated jobOS Hub and its project context; use the connected Hub registry and the upstream jobOS repository when it references project files. Read [the workflow](references/workflow.md) when this skill is needed, then follow its stop conditions and verification steps.
+Use the native jobOS board tools and inspect their available schemas. A board read does not start a job search.
+
+List boards, preview the exact assignment, resolve conflicts and ambiguities, then use the returned preview token for the same selection.
+
+After changes, read back memberships. Do not substitute tags for boards or alter unrelated assignments.
+
+Read [the full workflow](references/workflow.md) for detailed tool steps and stop conditions. Project-specific references require the jobOS repository or authenticated Hub documentation.

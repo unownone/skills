@@ -4,5 +4,7 @@
   "description": "Resume AI skills and MCP connection",
   "author": {
     "name": "Imon Roy"
-  }
+  },
+  "repository": "https://github.com/unownone/skills",
+  "license": "MIT"
 }

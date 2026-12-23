@@ -5,4 +5,10 @@ description: Maintain jobOS skill and MCP catalogs, registry and board using the
 
 # skill-maintainer
 
-This workflow assumes an authenticated jobOS Hub and its project context; use the connected Hub registry and the upstream jobOS repository when it references project files. Read [the workflow](references/workflow.md) when this skill is needed, then follow its stop conditions and verification steps.
+Use the jobOS maintainer workflow for the skill catalog, MCP registry, or board.
+
+Review the current inventory, discover and vet candidates, and update the appropriate lists or registry through supported tools.
+
+Only the maintainer consumes `skill.record`; follow the proctor and promotion process. Do not start unrelated discovery, applications, or outreach.
+
+Read [the full workflow](references/workflow.md) for detailed tool steps and stop conditions. Project-specific references require the jobOS repository or authenticated Hub documentation.

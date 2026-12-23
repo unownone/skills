@@ -5,4 +5,10 @@ description: Research companies, roles, people, and job portals for jobOS. Produ
 
 # deep-research
 
-This workflow assumes an authenticated jobOS Hub and its project context; use the connected Hub registry and the upstream jobOS repository when it references project files. Read [the workflow](references/workflow.md) when this skill is needed, then follow its stop conditions and verification steps.
+Research the specific company, role, person, or portal requested in the jobOS workflow.
+
+Prefer official and primary sources, check dates and URLs, and write a short cited brief with facts relevant to the task.
+
+Separate evidence from inference and report uncertainty. Do not invent a contact, employer, role, or claim.
+
+Read [the full workflow](references/workflow.md) for detailed tool steps and stop conditions. Project-specific references require the jobOS repository or authenticated Hub documentation.
