@@ -7,12 +7,14 @@
     {
       "name": "resume-ai",
       "source": "./plugins/resume-ai",
-      "description": "Resume AI skills and MCP"
+      "description": "Resume AI skills and MCP",
+      "version": "1.0.0"
     },
     {
       "name": "jobos",
       "source": "./plugins/jobos",
-      "description": "jobOS base skills and MCP"
+      "description": "jobOS base skills and MCP",
+      "version": "1.0.0"
     }
   ]
 }
