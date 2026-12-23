@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+Changes will be listed here as they land.
+
+## 1.0.1
+
 - Fix workflow references so individually installed skills can reach their source documentation.
 - Fetch the triggering commit as an archive in CI to support this repository’s SHA-256 Git format.
 
