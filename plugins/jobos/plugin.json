@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jobos",
+  "version": "1.0.2",
+  "description": "Discover roles, manage job boards, and prepare applications and outreach with jobOS.",
+  "author": {
+    "name": "Imon Roy"
+  },
+  "repository": "https://github.com/unownone/skills",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "jobOS",
+        "shortDescription": "Organize your job search",
+        "longDescription": "Discover roles, manage job boards, and prepare applications and outreach with jobOS.",
+        "developerName": "Imon Roy",
+        "defaultPrompt": "Find roles that match my profile. Do not apply yet.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}

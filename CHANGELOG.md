@@ -4,6 +4,10 @@
 
 Changes will be listed here as they land.
 
+## 1.0.2
+
+- Add marketplace indexes and portable plugin manifests for ChatGPT/Codex and Grok Build, fix Cursor marketplace schema, and document UI-first installation.
+
 ## 1.0.1
 
 - Fix workflow references so individually installed skills can reach their source documentation.

@@ -1,13 +1,13 @@
 {
   "name": "resume-ai",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Resume AI skills and MCP connection",
   "author": {
     "name": "Imon Roy"
   },
   "displayName": "Resume AI",
   "skills": "./skills/",
-  "mcpServers": "./mcp.json",
+  "mcpServers": "./cursor-mcp.json",
   "logo": "assets/icon.svg",
   "repository": "https://github.com/unownone/skills",
   "license": "MIT"

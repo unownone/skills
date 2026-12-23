@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jobos": {
+      "type": "http",
+      "url": "https://jobs.ikr.one/mcp"
+    }
+  }
+}

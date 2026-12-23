@@ -8,7 +8,7 @@ Run `python3 scripts/validate.py` before opening a pull request. For an installe
 
 ## Releasing
 
-1. Update the changelog and synchronize the version fields in both product plugin manifests and the marketplace entries when shipping new versions.
+1. Update the changelog and synchronize the version fields in all product plugin manifests and marketplace entries that support them (Cursor marketplace entries do not accept a version field) when shipping new versions.
 2. Run validation and the installer smoke test on the release commit.
 3. Create a GitHub release with a `vMAJOR.MINOR.PATCH` tag pointing at that commit. The **Release** workflow can be run manually with a tag and target commit; review the generated release notes and publish the resulting draft.
 
