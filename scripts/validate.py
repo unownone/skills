@@ -33,11 +33,38 @@ for file in ROOT.rglob('*.json'):
         json.loads(file.read_text(encoding='utf-8'))
     except (ValueError, OSError) as exc:
         errors.append(f'{file}: {exc}')
-for marketplace in [ROOT / '.claude-plugin/marketplace.json', ROOT / '.cursor-plugin/marketplace.json']:
+for marketplace in [ROOT / '.claude-plugin/marketplace.json', ROOT / '.cursor-plugin/marketplace.json', ROOT / '.agents/plugins/marketplace.json', ROOT / '.grok-plugin/marketplace.json']:
     data = json.loads(marketplace.read_text())
     for plugin in data['plugins']:
         if not (ROOT / plugin['source']).is_dir():
             errors.append(f'{marketplace}: missing plugin {plugin["source"]}')
+for plugin_root in sorted((ROOT / 'plugins').iterdir()):
+    if not plugin_root.is_dir():
+        continue
+    manifest = json.loads((plugin_root / 'plugin.json').read_text())
+    mcp = json.loads((plugin_root / 'mcp.json').read_text())
+    cursor = json.loads((plugin_root / '.cursor-plugin/plugin.json').read_text())
+    if manifest.get('$schema') != 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json' or manifest.get('name') != plugin_root.name:
+        errors.append(f'{plugin_root}: invalid portable plugin manifest')
+    if mcp.get('$schema') != 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json':
+        errors.append(f'{plugin_root}: invalid portable MCP schema')
+    for server in mcp.get('mcpServers', {}).values():
+        if server.get('type') != 'streamable-http' or not server.get('url', '').startswith('https://'):
+            errors.append(f'{plugin_root}: invalid portable MCP endpoint')
+    if not (plugin_root / cursor.get('mcpServers', '')).is_file():
+        errors.append(f'{plugin_root}: missing Cursor MCP configuration')
+    interface = manifest.get('extensions', {}).get('com.openai', {}).get('interface', {})
+    if len(interface.get('shortDescription', '')) > 30:
+        errors.append(f'{plugin_root}: short description exceeds 30 characters')
+    for key in ('logo', 'composerIcon'):
+        if not (plugin_root / interface.get(key, '')).is_file():
+            errors.append(f'{plugin_root}: missing {key} asset')
+index = json.loads((ROOT / '.grok-plugin/plugin-index.json').read_text())
+for plugin_name, plugin in index.get('plugins', {}).items():
+    expected = {p.parent.name for p in (ROOT / 'plugins' / plugin_name / 'skills').glob('*/SKILL.md')}
+    listed = {p['name'] for p in plugin['components']['skills']}
+    if expected != listed:
+        errors.append(f'Grok plugin index for {plugin_name} is out of date')
 for document in [ROOT / 'README.md', *ROOT.glob('plugins/*/skills/*/references/workflow.md')]:
     for path in re.findall(r'\]\(([^)]+)\)', document.read_text()):
         if not path.startswith(('http:', 'https:', '#', 'mailto:')) and not (document.parent / path.split('#')[0]).exists():

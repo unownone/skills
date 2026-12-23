@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "resume-ai",
+  "version": "1.0.2",
+  "description": "Review, tailor, import, and export authorized resume drafts with Resume AI.",
+  "author": {
+    "name": "Imon Roy"
+  },
+  "repository": "https://github.com/unownone/skills",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Resume AI",
+        "shortDescription": "Review and import resumes",
+        "longDescription": "Review, tailor, import, and export authorized resume drafts with Resume AI.",
+        "developerName": "Imon Roy",
+        "defaultPrompt": "Review my resume and suggest improvements.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}

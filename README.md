@@ -8,25 +8,44 @@ Practical instructions that help your agent work with **Resume AI** and **jobOS*
 
 ## Get started
 
-### 1. Install skills
+### 1. Add the marketplace
 
-Install from the repository with the [skills CLI](https://github.com/vercel-labs/skills). It lets you choose skills and supported agents, including Codex, Cursor, Claude Code and OpenCode.
+Use this repository as your marketplace source:
 
-```bash
-npx skills@latest add unownone/skills
+```text
+https://github.com/unownone/skills
 ```
 
-To see the catalog first, or install just one skill:
+Adding the marketplace makes **Resume AI** and **jobOS** available to browse. Then install the plugin you want and approve its connection. Choose one installation method per agent to avoid duplicates.
 
-```bash
-npx skills@latest add unownone/skills --list
-npx skills@latest add unownone/skills --skill resume-ai
-```
+<details open>
+<summary><strong>ChatGPT / Codex desktop — no terminal</strong></summary>
 
-The CLI installs files into your agent's skill location. Select one installation method per agent to avoid duplicates. To update installed skills, use `npx skills@latest update`; add again to discover new skills. For a reproducible install, pin a release or commit instead of the moving default branch.
+1. Open **Plugins** in the sidebar.
+2. Choose **Add → Add a marketplace**.
+3. Enter `https://github.com/unownone/skills` and add it.
+4. Find **Resume AI** or **jobOS** in the added marketplace and install it. Complete sign-in if prompted.
+
+The repository includes a Codex marketplace and portable plugin manifests. Menu availability varies by app version and account. The marketplace flow has not yet been verified end to end in the desktop app.
+
+</details>
 
 <details>
-<summary><strong>Claude Code plugins</strong></summary>
+<summary><strong>Cursor — marketplace</strong></summary>
+
+Open Cursor's plugin marketplace or marketplace settings, add the GitHub repository URL above as a marketplace source, and select **Resume AI** or **jobOS** to install. The repository includes Cursor's marketplace and plugin manifests. Cursor's exact menu labels and this installation flow have not yet been verified in a running Cursor client; consult your version's marketplace UI.
+
+</details>
+
+<details>
+<summary><strong>Grok Build — marketplace browser</strong></summary>
+
+In Grok Build, open the **Marketplace** tab using `/marketplace` (or open the plugins modal and switch tabs). Press **a**, enter `https://github.com/unownone/skills`, and add the source. Select **Resume AI** or **jobos**, then press **i** to install. In the Plugins tab, enable the plugin and follow Grok's trust prompt so its skills and MCP can load; refresh or start a new session if needed. See the [Grok Build plugin guide](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md). This catalog has not yet been tested in a running Grok client.
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 In Claude Code, add the marketplace and install one or both product plugins:
 
@@ -41,16 +60,24 @@ Each plugin includes its skills and MCP connection. See [Claude Code marketplace
 </details>
 
 <details>
-<summary><strong>Codex, Cursor, OpenCode and other agents</strong></summary>
+<summary><strong>Other agents or editable skill files</strong></summary>
 
-Use the CLI above and select your agent, or copy an individual skill directory into the location documented by your agent. Cursor marketplace manifests are included, but installation from this marketplace has not yet been verified in a running Cursor client. For Codex and OpenCode, use the skills CLI and add the relevant MCP separately.
+The [skills CLI](https://github.com/vercel-labs/skills) can install individual skills into supported agents, including Codex, Cursor, Claude Code, and OpenCode:
+
+```bash
+npx skills@latest add unownone/skills
+npx skills@latest add unownone/skills --list
+npx skills@latest add unownone/skills --skill resume-ai
+```
+
+To update installed skills, use `npx skills@latest update`; add again to discover new skills. Pin a release or commit for reproducible installs. Alternatively, copy an individual skill directory into your agent's documented skills location. Configure the MCP connection separately.
 
 </details>
 
 <details>
-<summary><strong>Claude Desktop, ChatGPT Desktop and Grok</strong></summary>
+<summary><strong>Claude Desktop and other MCP clients</strong></summary>
 
-Where your product, plan and version support custom remote MCP connectors, add the URL below and complete sign-in. MCP connectivity does not automatically install these skill files. Supply the relevant skill instructions through a supported mechanism in your client. Grok plugin and MCP support have not been verified for this catalog.
+Where your product, plan and version support custom remote MCP connectors, add the URL below and complete sign-in. MCP connectivity does not automatically install these skill files; provide the instructions separately using a mechanism supported by your client. ChatGPT / Codex desktop users can use the marketplace steps above when available.
 
 </details>
 
