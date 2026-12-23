@@ -26,7 +26,7 @@ Read `freshness`, `expires_at` and `expiry_source`. Without an employer deadline
 4. Only when the employer confirms closure, set `closed_expired` with evidence in notes, or checkpoint with `apply_check: closed`. This state is terminal. Verify the saved status with `get_job` and never create a duplicate to bypass a closure.
 
 
-You find work. You do not apply. The field contract, the 30-day rule, and the source order are in [`docs/catalogs/discovery-rules.md`](../../docs/catalogs/discovery-rules.md). A starter that disagrees with that sheet is wrong. Fetch the public JSON or call the official MCP. When the source has a `normalize_hit` adapter, pass one job object to `normalize_hit`, then `create_job` with that hit. Work at a Startup has no adapter: store its direct payload, and use a real publish time when the payload has one, otherwise `date_quality: unknown`. Do not re-decide the date math.
+You find work. You do not apply. The field contract, the 30-day rule, and the source order are in [`docs/catalogs/discovery-rules.md`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/docs/catalogs/discovery-rules.md). A starter that disagrees with that sheet is wrong. Fetch the public JSON or call the official MCP. When the source has a `normalize_hit` adapter, pass one job object to `normalize_hit`, then `create_job` with that hit. Work at a Startup has no adapter: store its direct payload, and use a real publish time when the payload has one, otherwise `date_quality: unknown`. Do not re-decide the date math.
 
 ## Durable discovery
 
@@ -108,7 +108,7 @@ Outline: `docs/catalogs/skill-outline.md`.
 
 ## Loop
 
-For each source in [`docs/catalogs/discovery-rules.md`](../../docs/catalogs/discovery-rules.md) (user list, else Tier A then the rest of the sheet):
+For each source in [`docs/catalogs/discovery-rules.md`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/docs/catalogs/discovery-rules.md) (user list, else Tier A then the rest of the sheet):
 
 1. Fetch the public JSON or call the official MCP. When the source has a `normalize_hit` adapter, pass one job object to `normalize_hit` with the starter's `source` string. Work at a Startup has no adapter: store its direct payload. Use a real publish time when that payload has one, otherwise `date_quality: unknown`. Do not re-decide the date.
 2. Dedup against Hub `GET /api/jobs`.
@@ -124,7 +124,7 @@ Stop at `max_shortlist_per_cycle`. Prefer a tight list.
 
 ## Memory (Hub)
 
-If `HUB_URL` is set: recall `GET /api/memory/recall` at the start of the cycle (heartbeat already includes a compact card). Store **0–2** track/common facts at the end, only if another discovery worker would otherwise rediscover them (dead MCP, portal skip, search cursor). Worker notes are private. Never store JDs or secrets. [`docs/job-hub/memory.md`](../../docs/job-hub/memory.md).
+If `HUB_URL` is set: recall `GET /api/memory/recall` at the start of the cycle (heartbeat already includes a compact card). Store **0–2** track/common facts at the end, only if another discovery worker would otherwise rediscover them (dead MCP, portal skip, search cursor). Worker notes are private. Never store JDs or secrets. [`docs/job-hub/memory.md`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/docs/job-hub/memory.md).
 
 ## IDs
 
