@@ -22,7 +22,7 @@ The profile is the base. Memory overrides the same field. Say what you already k
 
 This role is **seldom used**. Discovery still runs a catalog pass at the start of a cycle. Maintainer is who refreshes, prunes, writes the lists, seeds GitHub starters into the Hub DB, and **proctors skill recordings**.
 
-Anyone may **push** `skill.record`. **Only you claim it.** Do not promote until proctor passes. Outline: [`docs/catalogs/skill-outline.md`](../../docs/catalogs/skill-outline.md).
+Anyone may **push** `skill.record`. **Only you claim it.** Do not promote until proctor passes. Outline: [`docs/catalogs/skill-outline.md`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/docs/catalogs/skill-outline.md).
 
 ## When
 
@@ -39,7 +39,7 @@ Write yourself under **Active operators** in `ledger/INDEX.md` as `maintainer`. 
 ## Do
 
 1. Read `docs/process.md` §1 and §10, `docs/roles.md` (Maintainer), and the current lists.
-2. Run [`skill-and-mcp-catalog`](../skill-and-mcp-catalog/SKILL.md) as a subroutine: search **at least two** registries (skills.sh, Skills Hub, GitHub, mcp.so / Smithery, vendor docs, PyPI).
+2. Run [`skill-and-mcp-catalog`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/skills/skill-and-mcp-catalog/SKILL.md) as a subroutine: search **at least two** registries (skills.sh, Skills Hub, GitHub, mcp.so / Smithery, vendor docs, PyPI).
 3. Vet with the rubric in `docs/catalogs/skills-and-mcps.md`.
 4. Write findings into the lists (source of truth):
 
@@ -55,9 +55,9 @@ Write yourself under **Active operators** in `ledger/INDEX.md` as `maintainer`. 
 6. Append a row to the catalog workspace log. If coverage changed, update `docs/research/platform-mcp-build-plan.md`.
 7. If a tool is clearly adopted, **pin it** (`uvx package==version`, or a SHA clone into gitignored `agent-tools/`). Do not copy 50k-line data files or upstream trees into git. Hosted tools get a snippet in `mcp/hosted/`. Third-party skills go in `.agents/skills/` via `npx skills add`.
 8. Append `ledger/events.jsonl`. No job YAML.
-9. If this hunt uses the live board: follow [`board/README.md`](../../board/README.md). Generate/rotate gitignored tokens, start `board/start.sh`, import ledger history, run hygiene. Discovery/apply/outreach consume the board; they do not own it.
+9. If this hunt uses the live board: follow [`board/README.md`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/board/README.md). Generate/rotate gitignored tokens, start `board/start.sh`, import ledger history, run hygiene. Discovery/apply/outreach consume the board; they do not own it.
 10. **Skill registry (Hub):** `GET /api/registry/skills` and `GET /api/registry/mcps` are the live lists (SQLite). `GET /api/registry/recordings?status=queued`. Claim `skill.record` from `/api/queue/claim`. Proctor first (`POST /api/registry/recordings/{id}/proctor` with `pass` or `fail`) using the rubric in the outline. Only after **pass** call `/promote`. Decline failed recordings. `POST /api/registry/seed` re-reads GitHub starters and MCP lists; it will not overwrite a promoted non-github shared slug. Do not use another bot's local skills. If a bot used a tool outside the registry, register it and add a memory fact.
-11. Recall Hub memory (`GET /api/memory/recall`) at the start of a maintainer pass. Put catalog/tool deaths in the **common** pod (`catalog_note` / `tool_failure`) so discovery does not rediscover a dead MCP. Track/common facts that should become playbooks: check `solidify_status` and proctor the resulting `skill.record`. Do not store secrets. [`docs/job-hub/memory.md`](../../docs/job-hub/memory.md).
+11. Recall Hub memory (`GET /api/memory/recall`) at the start of a maintainer pass. Put catalog/tool deaths in the **common** pod (`catalog_note` / `tool_failure`) so discovery does not rediscover a dead MCP. Track/common facts that should become playbooks: check `solidify_status` and proctor the resulting `skill.record`. Do not store secrets. [`docs/job-hub/memory.md`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/docs/job-hub/memory.md).
 
 ## Do not
 

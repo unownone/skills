@@ -18,7 +18,7 @@ With read and write scopes call `block_propose` with reference, instruction and 
 
 ## Tailor a fork
 
-With read and write scopes, inspect workspace. Identify the intended base and the evidence relevant to the role. Call draft_fork with id, revision and a descriptive name. On the new draft, use draft_save with its own revision, name, folderId, design and complete children. Keep stable IDs for unchanged content. Use a new ID for every new block. Keep employer entries, roles and bullet lists nested. Check draft_compare against the parent, and verify the saved tree against the intended revision using draft_verify. For source imports use the [import skill](../../resume-ai-import/SKILL.md). Report omissions and unsupported claims.
+With read and write scopes, inspect workspace. Identify the intended base and the evidence relevant to the role. Call draft_fork with id, revision and a descriptive name. On the new draft, use draft_save with its own revision, name, folderId, design and complete children. Keep stable IDs for unchanged content. Use a new ID for every new block. Keep employer entries, roles and bullet lists nested. Check draft_compare against the parent, and verify the saved tree against the intended revision using draft_verify. For source imports use the [import skill](https://github.com/unownone/skills/tree/main/plugins/resume-ai/skills/resume-ai-import). Report omissions and unsupported claims.
 
 ## Review and share
 

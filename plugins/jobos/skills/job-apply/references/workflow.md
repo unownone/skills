@@ -31,7 +31,7 @@ Read `freshness`, `expires_at` and `expiry_source`. Without an employer deadline
 A lane, status, packet or earlier discovery instruction cannot authorize execution. Only a separate human-approved workflow can. When the human explicitly asks to act, use `get_action_approval_link` with the job `id` and `action` (submit). Give the review URL to the human. Never open or confirm it for them. A link grants no authority. Claim `apply.ready` with `queue_claim`. Verify the job and stop on any changed terms, missing proof of eligibility or unconfirmed answer. Immediately before acting call `take_action_permit` with the claimed item `id` and `action` set to `submit`. Verify the returned job ID. Without a current permit, stop. After a lost response reconcile provider proof before seeking fresh authority. Never replay an uncertain action. Record proof and read back the stored status. This gate overrides any legacy instructions below.
 
 
-You submit. You do not source. You do not cold-email. Claim order, hosted apply URLs, and Greenhouse / Ashby questions are in [`docs/catalogs/discovery-rules.md`](../../docs/catalogs/discovery-rules.md). Open `apply_packet.url`. Do not POST Greenhouse's application endpoint or Lever's keyed apply endpoint.
+You submit. You do not source. You do not cold-email. Claim order, hosted apply URLs, and Greenhouse / Ashby questions are in [`docs/catalogs/discovery-rules.md`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/docs/catalogs/discovery-rules.md). Open `apply_packet.url`. Do not POST Greenhouse's application endpoint or Lever's keyed apply endpoint.
 
 ## Named boards
 
@@ -118,7 +118,7 @@ Captcha, OTP, government ID, legal questions you cannot answer, dead link: `appl
 
 Company said no, or the user does not want this role: `status: rejected` with `rejection.by` (`company` | `user`) and remarks (`company_remarks` / `user_remarks`). Any apply bot may do this. Do not invent a reason.
 
-If the hunt board is up (`BOARD_URL` + apply token from maintainer): PATCH only apply fields on that row. Do not own the board; do not rotate tokens. See [`board/README.md`](../../board/README.md).
+If the hunt board is up (`BOARD_URL` + apply token from maintainer): PATCH only apply fields on that row. Do not own the board; do not rotate tokens. See [`board/README.md`](https://github.com/unownone/jobos/blob/ebfa392abe1a438c057053682a53d9f88b46a2cd/board/README.md).
 
 
 ## Focus and source records

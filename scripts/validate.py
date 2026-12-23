@@ -38,10 +38,11 @@ for marketplace in [ROOT / '.claude-plugin/marketplace.json', ROOT / '.cursor-pl
     for plugin in data['plugins']:
         if not (ROOT / plugin['source']).is_dir():
             errors.append(f'{marketplace}: missing plugin {plugin["source"]}')
-for path in re.findall(r'\]\(([^)]+)\)', (ROOT / 'README.md').read_text()):
-    if not path.startswith(('http:', 'https:', '#', 'mailto:')) and not (ROOT / path.split('#')[0]).exists():
-        errors.append(f'README.md: broken local link {path}')
+for document in [ROOT / 'README.md', *ROOT.glob('plugins/*/skills/*/references/workflow.md')]:
+    for path in re.findall(r'\]\(([^)]+)\)', document.read_text()):
+        if not path.startswith(('http:', 'https:', '#', 'mailto:')) and not (document.parent / path.split('#')[0]).exists():
+            errors.append(f'{document}: broken local link {path}')
 if errors:
     print('\n'.join(errors), file=sys.stderr)
     sys.exit(1)
-print(f'Validated {len(skills)} skills, JSON manifests, marketplace paths, and README links.')
+print(f'Validated {len(skills)} skills, JSON manifests, marketplace paths, and documentation links.')

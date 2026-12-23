@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Changes will be listed here as they land.
+- Fix workflow references so individually installed skills can reach their source documentation.
 
 ## 1.0.0
 
