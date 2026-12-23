@@ -1,0 +1,18 @@
+{
+  "name": "unownone-skills",
+  "owner": {
+    "name": "Imon Roy"
+  },
+  "plugins": [
+    {
+      "name": "resume-ai",
+      "source": "./plugins/resume-ai",
+      "description": "Resume AI skills and MCP"
+    },
+    {
+      "name": "jobos",
+      "source": "./plugins/jobos",
+      "description": "jobOS base skills and MCP"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "paths": [
+    "./plugins/resume-ai/skills",
+    "./plugins/jobos/skills"
+  ]
+}
