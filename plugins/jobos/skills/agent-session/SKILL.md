@@ -5,4 +5,10 @@ description: Start and manage a jobOS agent session through MCP. Route the user 
 
 # agent-session
 
-This workflow assumes an authenticated jobOS Hub and its project context; use the connected Hub registry and the upstream jobOS repository when it references project files. Read [the workflow](references/workflow.md) when this skill is needed, then follow its stop conditions and verification steps.
+Use an authenticated jobOS MCP connection and complete onboarding before starting a workflow.
+
+Identify the agent, call `get_started`, and route the user’s request with `route_ask`. Follow the returned lane and recipe; read the named skills when needed.
+
+Respect user prohibitions and capability checks. Do not begin a different lane or take an application or outreach action without its required authorization.
+
+Read [the full workflow](references/workflow.md) for detailed tool steps and stop conditions. Project-specific references require the jobOS repository or authenticated Hub documentation.

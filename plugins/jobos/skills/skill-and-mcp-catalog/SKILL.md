@@ -5,4 +5,10 @@ description: Discover and vet skills and MCPs for jobOS using its catalog and re
 
 # skill-and-mcp-catalog
 
-This workflow assumes an authenticated jobOS Hub and its project context; use the connected Hub registry and the upstream jobOS repository when it references project files. Read [the workflow](references/workflow.md) when this skill is needed, then follow its stop conditions and verification steps.
+Use the jobOS catalog and current registry as the starting point.
+
+Search multiple relevant registries or official sources, evaluate capabilities and provenance, and record useful findings in the appropriate catalog.
+
+Do not expose credentials or install or promote unvetted tools. Follow jobOS ownership and approval rules.
+
+Read [the full workflow](references/workflow.md) for detailed tool steps and stop conditions. Project-specific references require the jobOS repository or authenticated Hub documentation.

@@ -5,4 +5,10 @@ description: Prepare and submit authorized job applications from jobOS apply pac
 
 # job-apply
 
-This workflow assumes an authenticated jobOS Hub and its project context; use the connected Hub registry and the upstream jobOS repository when it references project files. Read [the workflow](references/workflow.md) when this skill is needed, then follow its stop conditions and verification steps.
+Work only from an authorized jobOS application packet and the candidate’s verified evidence.
+
+Review the role and materials, tailor specific truthful content, and follow the active application recipe. Use the requested browser or tools.
+
+Do not fabricate qualifications. Respect required approvals and stop for unanswered questions, login, or other blockers; record submission only when verified.
+
+Read [the full workflow](references/workflow.md) for detailed tool steps and stop conditions. Project-specific references require the jobOS repository or authenticated Hub documentation.
