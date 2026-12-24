@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-Changes will be listed here as they land.
+- Add Engineering Workflows, a standalone skills-only plugin with evidence-driven iteration, experiment briefs and frozen-candidate verification.
+- List Engineering Workflows in all four existing marketplace formats without adding a remote MCP dependency.
 
 ## 1.0.2
 
