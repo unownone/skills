@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "engineering-workflows",
+  "version": "1.0.0",
+  "description": "Reproduce measurable defects, test bounded hypotheses, and verify the exact candidate before release.",
+  "author": {
+    "name": "Imon Roy"
+  },
+  "repository": "https://github.com/unownone/skills",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Engineering Workflows",
+        "shortDescription": "Evidence-driven engineering",
+        "longDescription": "Reproduce measurable defects, test bounded hypotheses, and verify the exact candidate before release.",
+        "developerName": "Imon Roy",
+        "defaultPrompt": "Use evidence-driven iteration to reproduce a measurable defect and verify the exact candidate.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}

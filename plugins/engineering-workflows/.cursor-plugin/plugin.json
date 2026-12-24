@@ -1,0 +1,14 @@
+{
+  "name": "engineering-workflows",
+  "version": "1.0.0",
+  "description": "Reproduce measurable defects, test bounded hypotheses, and verify the exact candidate before release.",
+  "author": {
+    "name": "Imon Roy"
+  },
+  "repository": "https://github.com/unownone/skills",
+  "license": "MIT",
+  "displayName": "Engineering Workflows",
+  "skills": "./skills/",
+  "mcpServers": "./cursor-mcp.json",
+  "logo": "assets/icon.svg"
+}
