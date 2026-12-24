@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence-driven iteration"
+  short_description: "Fix measurable defects with reproducible evidence"
+  default_prompt: "Use $evidence-driven-iteration to reproduce the failure, test a bounded fix, and verify the exact candidate against the agreed acceptance criteria."

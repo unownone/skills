@@ -15,6 +15,12 @@
       "source": "./plugins/jobos",
       "description": "jobOS base skills and MCP",
       "version": "1.0.2"
+    },
+    {
+      "name": "engineering-workflows",
+      "source": "./plugins/engineering-workflows",
+      "description": "Evidence-led debugging and verification skills",
+      "version": "1.0.0"
     }
   ]
 }

@@ -52,6 +52,16 @@
           }
         ]
       }
+    },
+    "engineering-workflows": {
+      "components": {
+        "skills": [
+          {
+            "name": "evidence-driven-iteration",
+            "description": "Investigate and fix a measurable engineering defect with reproducible artifact-level evidence, bounded experiments, and exact-candidate regression checks. Use for multi-step debugging, fidelity, performance, migration, or contract failures with an objective acceptance gate; not for ordinary edits without a measurable defect."
+          }
+        ]
+      }
     }
   }
 }

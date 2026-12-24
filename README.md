@@ -2,7 +2,7 @@
 
 # Skills
 
-Practical instructions that help your agent work with **Resume AI** and **jobOS**. Pick the workflows you need, connect the matching service, and stay in control of edits, applications, and sharing.
+Practical instructions that help your agent work with **Resume AI**, **jobOS**, and **Engineering Workflows**. Pick the workflows you need, connect a service when required, and stay in control of edits, applications, and shipping changes.
 
 [Get started](#get-started) · [Browse skills](#the-skills) · [Connect an MCP](#connect-the-service) · [Releases](https://github.com/unownone/skills/releases) · [Contribute](CONTRIBUTING.md)
 
@@ -16,7 +16,7 @@ Use this repository as your marketplace source:
 https://github.com/unownone/skills
 ```
 
-Adding the marketplace makes **Resume AI** and **jobOS** available to browse. Then install the plugin you want and approve its connection. Choose one installation method per agent to avoid duplicates.
+Adding the marketplace makes **Resume AI**, **jobOS**, and **Engineering Workflows** available to browse. Install the plugin you want and approve its connection when needed. Choose one installation method per agent to avoid duplicates.
 
 <details open>
 <summary><strong>ChatGPT / Codex desktop — no terminal</strong></summary>
@@ -24,7 +24,7 @@ Adding the marketplace makes **Resume AI** and **jobOS** available to browse. Th
 1. Open **Plugins** in the sidebar.
 2. Choose **Add → Add a marketplace**.
 3. Enter `https://github.com/unownone/skills` and add it.
-4. Find **Resume AI** or **jobOS** in the added marketplace and install it. Complete sign-in if prompted.
+4. Find **Resume AI**, **jobOS**, or **Engineering Workflows** in the added marketplace and install it. Complete sign-in if prompted.
 
 The repository includes a Codex marketplace and portable plugin manifests. Menu availability varies by app version and account. The marketplace flow has not yet been verified end to end in the desktop app.
 
@@ -33,29 +33,30 @@ The repository includes a Codex marketplace and portable plugin manifests. Menu 
 <details>
 <summary><strong>Cursor — marketplace</strong></summary>
 
-Open Cursor's plugin marketplace or marketplace settings, add the GitHub repository URL above as a marketplace source, and select **Resume AI** or **jobOS** to install. The repository includes Cursor's marketplace and plugin manifests. Cursor's exact menu labels and this installation flow have not yet been verified in a running Cursor client; consult your version's marketplace UI.
+Open Cursor's plugin marketplace or marketplace settings, add the GitHub repository URL above as a marketplace source, and select **Resume AI**, **jobOS**, or **Engineering Workflows** to install. The repository includes Cursor's marketplace and plugin manifests. Cursor's exact menu labels and this installation flow have not yet been verified in a running Cursor client; consult your version's marketplace UI.
 
 </details>
 
 <details>
 <summary><strong>Grok Build — marketplace browser</strong></summary>
 
-In Grok Build, open the **Marketplace** tab using `/marketplace` (or open the plugins modal and switch tabs). Press **a**, enter `https://github.com/unownone/skills`, and add the source. Select **Resume AI** or **jobos**, then press **i** to install. In the Plugins tab, enable the plugin and follow Grok's trust prompt so its skills and MCP can load; refresh or start a new session if needed. See the [Grok Build plugin guide](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md). This catalog has not yet been tested in a running Grok client.
+In Grok Build, open the **Marketplace** tab using `/marketplace` (or open the plugins modal and switch tabs). Press **a**, enter `https://github.com/unownone/skills`, and add the source. Select **Resume AI**, **jobos**, or **engineering-workflows**, then press **i** to install. In the Plugins tab, enable the plugin and follow Grok's trust prompt so its skills and MCP can load; refresh or start a new session if needed. See the [Grok Build plugin guide](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md). This catalog has not yet been tested in a running Grok client.
 
 </details>
 
 <details>
 <summary><strong>Claude Code</strong></summary>
 
-In Claude Code, add the marketplace and install one or both product plugins:
+In Claude Code, add the marketplace and install the plugins you want:
 
 ```text
 /plugin marketplace add unownone/skills
 /plugin install resume-ai@unownone-skills
 /plugin install jobos@unownone-skills
+/plugin install engineering-workflows@unownone-skills
 ```
 
-Each plugin includes its skills and MCP connection. See [Claude Code marketplace documentation](https://code.claude.com/docs/en/plugin-marketplaces).
+Resume AI and jobOS include an MCP connection. Engineering Workflows needs no remote service. See [Claude Code marketplace documentation](https://code.claude.com/docs/en/plugin-marketplaces).
 
 </details>
 
@@ -68,9 +69,10 @@ The [skills CLI](https://github.com/vercel-labs/skills) can install individual s
 npx skills@latest add unownone/skills
 npx skills@latest add unownone/skills --list
 npx skills@latest add unownone/skills --skill resume-ai
+npx skills@latest add unownone/skills --skill evidence-driven-iteration
 ```
 
-To update installed skills, use `npx skills@latest update`; add again to discover new skills. Pin a release or commit for reproducible installs. Alternatively, copy an individual skill directory into your agent's documented skills location. Configure the MCP connection separately.
+To update installed skills, use `npx skills@latest update`; add again to discover new skills. Pin a release or commit for reproducible installs. Alternatively, copy an individual skill directory into your agent's documented skills location. Configure the MCP connection separately for service-backed skills.
 
 </details>
 
@@ -81,9 +83,9 @@ Where your product, plan and version support custom remote MCP connectors, add t
 
 </details>
 
-### 2. Connect the service
+### 2. Connect the service (if needed)
 
-Add the matching URL as a remote HTTP MCP server in your client and complete authorization in your browser. Client setup and OAuth support vary.
+Engineering Workflows is a standalone skill and does not require MCP, an account, or credentials. For service-backed skills, add the matching URL as a remote HTTP MCP server in your client and complete authorization in your browser. Client setup and OAuth support vary.
 
 | Service | MCP URL | What it does |
 | --- | --- | --- |
@@ -99,6 +101,8 @@ Ask your agent:
 > Use Resume AI to review my current resume. Show me suggested improvements before changing anything.
 
 > Use jobOS to find roles matching my profile. Do not apply yet.
+
+> Use evidence-driven iteration to reproduce a failing test, verify a bounded fix, and report the exact candidate. Do not push or deploy.
 
 For an import, try: “Use `resume-ai-import` to import my resume into a private draft and verify it against the source.”
 
@@ -128,9 +132,17 @@ Skills have short entry points and load detailed workflows only when needed. Cho
 
 jobOS workflows assume an authenticated Hub and may reference files in the [jobOS repository](https://github.com/unownone/jobos). Use that project or the Hub's documentation; these skills are not a standalone job board.
 
+### Engineering Workflows
+
+| Skill | Use it to |
+| --- | --- |
+| [evidence-driven-iteration](plugins/engineering-workflows/skills/evidence-driven-iteration/SKILL.md) | Reproduce measurable defects, test distinct hypotheses, and verify the exact integration candidate against unchanged acceptance criteria. |
+
+Use this for debugging, document fidelity, performance, migration and API contract failures. It includes an [experiment brief](plugins/engineering-workflows/skills/evidence-driven-iteration/references/experiment-brief.md) and an [integration workflow](plugins/engineering-workflows/skills/evidence-driven-iteration/references/workflow.md); it does not authorize release actions.
+
 ## Source and releases
 
-These are versioned snapshots, not automatic mirrors. Resume AI workflows originate from commit `c8ea18ff0a36968d0d66cae12dc5a2254355dbb4d5c5303556a37bab907d130b`; jobOS workflows originate from commit `ebfa392abe1a438c057053682a53d9f88b46a2cd`. The jobOS source is [public](https://github.com/unownone/jobos). The Resume AI application and server are in [unownone/resume-ai](https://github.com/unownone/resume-ai), currently private with open-sourcing planned. MCP configuration in this repository connects to hosted services; it does not include their server implementations.
+Product workflows are versioned snapshots, not automatic mirrors. Engineering Workflows is maintained here directly. Resume AI workflows originate from commit `c8ea18ff0a36968d0d66cae12dc5a2254355dbb4d5c5303556a37bab907d130b`; jobOS workflows originate from commit `ebfa392abe1a438c057053682a53d9f88b46a2cd`. The jobOS source is [public](https://github.com/unownone/jobos). The Resume AI application and server are in [unownone/resume-ai](https://github.com/unownone/resume-ai), currently private with open-sourcing planned. MCP configuration in this repository connects to hosted services; it does not include their server implementations.
 
 See the [changelog](CHANGELOG.md) for changes, [releases](https://github.com/unownone/skills/releases) for versioned snapshots, and [contributing guide](CONTRIBUTING.md) for validation and release instructions.
 
