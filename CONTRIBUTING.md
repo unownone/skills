@@ -13,3 +13,5 @@ Run `python3 scripts/validate.py` before opening a pull request. For an installe
 3. Create a GitHub release with a `vMAJOR.MINOR.PATCH` tag pointing at that commit. The **Release** workflow can be run manually with a tag and target commit; review the generated release notes and publish the resulting draft.
 
 Releases are snapshots; installing from the default branch can include newer, unreleased changes. Do not put secrets or personal data in release notes.
+
+After staging plugin edits, run `sh scripts/package-plugins.sh` from the repository root and include the updated ZIPs in your change.

@@ -6,6 +6,16 @@ Practical instructions that help your agent work with **Resume AI**, **jobOS**, 
 
 [Get started](#get-started) · [Browse skills](#the-skills) · [Connect an MCP](#connect-the-service) · [Releases](https://github.com/unownone/skills/releases) · [Contribute](CONTRIBUTING.md)
 
+[![Cursor plugin setup](https://img.shields.io/badge/Cursor-Plugin_setup-252525)](#cursor-plugins) [![Claude Code](https://img.shields.io/badge/Claude_Code-Install-b74e29)](#get-started) [![Codex](https://img.shields.io/badge/Codex-Install-00695c)](#get-started)
+
+## Cursor plugins
+
+Copy the marketplace URL below. In Cursor, if your Plugins settings offer **Add marketplace**, paste the URL and install the plugin by name. On managed teams, ask your admin to add the repository under **Dashboard → Plugins**. Availability varies by version and plan.
+
+Each ZIP contains a complete plugin with its manifests and skills. Resume AI and jobOS also include MCP configuration. Use ZIPs with clients that support plugin imports. Downloading a ZIP alone does not activate it.
+
+[Download Resume AI](https://github.com/unownone/skills/raw/main/downloads/resume-ai.zip) · [Download jobOS](https://github.com/unownone/skills/raw/main/downloads/jobos.zip) · [Download Engineering Workflows](https://github.com/unownone/skills/raw/main/downloads/engineering-workflows.zip)
+
 ## Get started
 
 ### 1. Add the marketplace
