@@ -34,10 +34,65 @@ for file in ROOT.rglob('*.json'):
     except (ValueError, OSError) as exc:
         errors.append(f'{file}: {exc}')
 for marketplace in [ROOT / '.claude-plugin/marketplace.json', ROOT / '.cursor-plugin/marketplace.json', ROOT / '.agents/plugins/marketplace.json', ROOT / '.grok-plugin/marketplace.json']:
-    data = json.loads(marketplace.read_text())
+    data = json.loads(marketplace.read_text(encoding='utf-8'))
     for plugin in data['plugins']:
         if not (ROOT / plugin['source']).is_dir():
             errors.append(f'{marketplace}: missing plugin {plugin["source"]}')
+claude_marketplace = ROOT / '.claude-plugin/marketplace.json'
+claude_data = json.loads(claude_marketplace.read_text(encoding='utf-8'))
+claude_name = claude_data.get('name', '')
+if not isinstance(claude_name, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', claude_name):
+    errors.append(f'{claude_marketplace}: name must be non-empty kebab-case')
+claude_owner = claude_data.get('owner')
+if not isinstance(claude_owner, dict) or not isinstance(claude_owner.get('name'), str) or not claude_owner['name'].strip():
+    errors.append(f'{claude_marketplace}: owner.name must be non-empty')
+claude_description = claude_data.get('description')
+if not isinstance(claude_description, str) or not claude_description.strip():
+    errors.append(f'{claude_marketplace}: description must be non-empty')
+for plugin in claude_data.get('plugins', []):
+    source = plugin.get('source', '')
+    if not isinstance(source, str) or not source.startswith('./') or '..' in source.split('/'):
+        errors.append(f'{claude_marketplace}: plugin source must start with ./ and omit .. ({source!r})')
+        continue
+    plugin_dir = ROOT / source
+    if not plugin_dir.is_dir():
+        continue
+    claude_plugin_path = plugin_dir / '.claude-plugin/plugin.json'
+    if not claude_plugin_path.is_file():
+        errors.append(f'{claude_marketplace}: missing .claude-plugin/plugin.json for {source}')
+    else:
+        claude_plugin = json.loads(claude_plugin_path.read_text(encoding='utf-8'))
+        if plugin.get('name') != claude_plugin.get('name'):
+            errors.append(f'{claude_marketplace}: plugin name {plugin.get("name")!r} does not match {claude_plugin_path} ({claude_plugin.get("name")!r})')
+        if 'version' in claude_plugin and 'version' in plugin:
+            errors.append(f'{claude_marketplace}: plugin {plugin.get("name")!r} duplicates version from {claude_plugin_path}')
+    for entry in plugin_dir.rglob('*'):
+        if entry.is_symlink():
+            errors.append(f'{plugin_dir}: contains symlink {entry.relative_to(ROOT)}')
+        if entry.is_dir() and entry.name == 'bin':
+            errors.append(f'{plugin_dir}: contains disallowed bin/ directory {entry.relative_to(ROOT)}')
+for mcp_file in sorted(ROOT.glob('plugins/*/.mcp.json')):
+    claude_mcp = json.loads(mcp_file.read_text(encoding='utf-8'))
+    servers = claude_mcp.get('mcpServers')
+    if not isinstance(servers, dict) or not servers:
+        errors.append(f'{mcp_file}: mcpServers must be a non-empty object')
+        continue
+    for server_name, server in servers.items():
+        if not isinstance(server, dict):
+            errors.append(f'{mcp_file}: server {server_name!r} must be an object')
+            continue
+        server_type = server.get('type')
+        if server_type not in ('http', 'sse', 'streamable-http', 'stdio'):
+            errors.append(f'{mcp_file}: server {server_name!r} has invalid type {server_type!r}')
+        elif server_type in ('http', 'sse', 'streamable-http'):
+            url = server.get('url', '')
+            if not isinstance(url, str) or not url.startswith('https://'):
+                errors.append(f'{mcp_file}: remote server {server_name!r} must use an https:// url')
+skills_sh = json.loads((ROOT / 'skills.sh.json').read_text(encoding='utf-8'))
+listed_skill_paths = {Path(p) for p in skills_sh.get('paths', []) if isinstance(p, str)}
+for skill_dir in sorted(ROOT.glob('plugins/*/skills')):
+    if skill_dir.is_dir() and skill_dir.relative_to(ROOT) not in listed_skill_paths:
+        errors.append(f'skills.sh.json: missing ./{skill_dir.relative_to(ROOT).as_posix()}')
 for plugin_root in sorted((ROOT / 'plugins').iterdir()):
     if not plugin_root.is_dir():
         continue

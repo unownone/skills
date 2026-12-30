@@ -1,6 +1,7 @@
 {
   "paths": [
     "./plugins/resume-ai/skills",
-    "./plugins/jobos/skills"
+    "./plugins/jobos/skills",
+    "./plugins/engineering-workflows/skills"
   ]
 }

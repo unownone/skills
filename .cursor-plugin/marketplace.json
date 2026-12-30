@@ -1,5 +1,6 @@
 {
   "name": "unownone-skills",
+  "description": "Skills and MCP plugins for Resume AI, jobOS, and evidence-driven engineering workflows.",
   "owner": {
     "name": "Imon Roy"
   },

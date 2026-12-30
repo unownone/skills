@@ -1,5 +1,6 @@
 {
   "name": "unownone-skills",
+  "description": "Skills and MCP plugins for Resume AI, jobOS, and evidence-driven engineering workflows.",
   "owner": {
     "name": "Imon Roy"
   },
@@ -7,20 +8,17 @@
     {
       "name": "resume-ai",
       "source": "./plugins/resume-ai",
-      "description": "Resume AI skills and MCP",
-      "version": "1.0.2"
+      "description": "Resume AI skills and MCP"
     },
     {
       "name": "jobos",
       "source": "./plugins/jobos",
-      "description": "jobOS base skills and MCP",
-      "version": "1.0.2"
+      "description": "jobOS base skills and MCP"
     },
     {
       "name": "engineering-workflows",
       "source": "./plugins/engineering-workflows",
-      "description": "Evidence-led debugging and verification skills",
-      "version": "1.0.0"
+      "description": "Evidence-led debugging and verification skills"
     }
   ]
 }
